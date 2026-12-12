@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { prisma } from "@/lib/prisma";
+import { BrandLockup, GiftMark, SecretSeal } from "@/components/HolidayMarks";
 
 export const dynamic = "force-dynamic";
 
@@ -25,28 +25,45 @@ export default async function GroupLandingPage({
   if (!group) notFound();
 
   return (
-    <main className="mx-auto flex min-h-screen max-w-lg flex-col items-center justify-center px-4 py-12 text-center">
-      <Image src="/gift.png" alt="Подарок" width={80} height={80} className="mx-auto mb-4 h-20 w-20 object-contain mix-blend-multiply" />
-      <h1 className="text-3xl font-extrabold text-slate-900">{group.name}</h1>
-      {group.budget && <p className="mt-2 text-slate-600">Бюджет: {group.budget}</p>}
-      {group.deadline && <p className="text-slate-600">Обмен: {group.deadline}</p>}
+    <>
+      <header className="app-masthead">
+        <div className="app-masthead-inner">
+          <BrandLockup compact />
+          <span className="app-masthead-note">Страница группы</span>
+        </div>
+      </header>
 
-      <div className="mt-6 w-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
-        <p className="text-slate-700">
-          {group.status === "drawn" ? (
-            <>Жеребьёвка проведена! Откройте свою личную ссылку из письма или сообщения, чтобы узнать получателя.</>
-          ) : (
-            <>Участников: {group._count.members}. Откройте свою личную ссылку, чтобы подтвердить участие и написать пожелания.</>
-          )}
-        </p>
-        <p className="mt-3 text-sm text-slate-500">
-          Это страница группы. Свой результат видит каждый только по персональной ссылке.
-        </p>
-      </div>
+      <main className="participant-shell text-center">
+        <GiftMark compact />
+        <p className="mt-5 text-xs font-extrabold uppercase tracking-[0.14em] text-red-600">Новогодний обмен подарками</p>
+        <h1 className="display-face mt-2 text-4xl text-slate-900 sm:text-5xl">{group.name}</h1>
+        <div className="mt-4 flex flex-wrap justify-center gap-2">
+          {group.budget && <span className="meta-pill">Бюджет: {group.budget}</span>}
+          {group.deadline && <span className="meta-pill">Обмен: {group.deadline}</span>}
+          <span className="meta-pill">{group._count.members} участников</span>
+        </div>
 
-      <Link href="/" className="mt-6 text-sm font-medium text-red-600 hover:text-red-700">
-        ← Создать свою группу
-      </Link>
-    </main>
+        <section className="paper-card mt-7 p-6 sm:p-8">
+          <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-50 text-green-800">
+            <SecretSeal />
+          </div>
+          <h2 className="display-face text-2xl text-slate-900">
+            {group.status === "drawn" ? "Жеребьевка проведена" : "Собираем участников"}
+          </h2>
+          <p className="mx-auto mt-3 max-w-md leading-7 text-slate-600">
+            {group.status === "drawn" ? (
+              <>Откройте личную ссылку из письма или сообщения, чтобы узнать, для кого готовить подарок.</>
+            ) : (
+              <>Откройте личную ссылку, подтвердите участие и оставьте пожелания для своего Тайного Санты.</>
+            )}
+          </p>
+          <p className="mt-5 border-t border-slate-200 pt-4 text-sm text-slate-500">
+            Результат каждого участника доступен только по его персональной ссылке.
+          </p>
+        </section>
+
+        <Link href="/" className="secondary-button mt-6">Создать свою группу</Link>
+      </main>
+    </>
   );
 }

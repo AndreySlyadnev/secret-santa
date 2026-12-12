@@ -7,9 +7,9 @@ const base = process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3000";
 
 const PEOPLE = [
   { name: "Аня", wishlist: "Наушники или настольная лампа" },
-  { name: "Боря", wishlist: "Кофе в зёрнах, тёмная обжарка" },
+  { name: "Боря", wishlist: "Кофе в зернах, темная обжарка" },
   { name: "Витя", wishlist: "Книга по истории или настольная игра" },
-  { name: "Галя", wishlist: "Тёплый плед или ароматическая свеча" },
+  { name: "Галя", wishlist: "Теплый плед или ароматическая свеча" },
   { name: "Даша", wishlist: "Набор для чая или блокнот" },
 ];
 

@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import { BrandLockup, Eyebrow, SecretSeal } from "@/components/HolidayMarks";
 
 export default function HomePage() {
   const [name, setName] = useState("");
@@ -20,13 +21,7 @@ export default function HomePage() {
       const res = await fetch("/api/groups", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          organizerName,
-          organizerEmail,
-          budget,
-          deadline,
-        }),
+        body: JSON.stringify({ name, organizerName, organizerEmail, budget, deadline }),
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
@@ -35,124 +30,89 @@ export default function HomePage() {
       }
       window.location.assign(data.adminPath);
     } catch {
-      setError("Сетевая ошибка. Попробуйте ещё раз.");
+      setError("Сетевая ошибка. Попробуйте еще раз.");
     } finally {
       setLoading(false);
     }
   }
 
-  const inputCls =
-    "w-full rounded-lg border border-slate-300 bg-white px-4 py-2.5 text-slate-900 placeholder-slate-400 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-200";
-
   return (
-    <main className="mx-auto flex min-h-screen max-w-2xl flex-col items-center justify-center px-4 py-12">
-      <div className="mb-8 text-center">
-        <Image
-          src="/gift.png"
-          alt="Подарок"
-          width={64}
-          height={64}
-          className="mx-auto mb-4 h-16 w-16 object-contain mix-blend-multiply"
-        />
-        <p className="mb-2 text-xs font-semibold uppercase tracking-[0.22em] text-green-700">
-          Тайный обмен подарками
-        </p>
-        <h1 className="text-4xl font-extrabold tracking-tight text-slate-900 sm:text-5xl">
-          Тайный <span className="text-red-600">Санта</span>
-        </h1>
-        <p className="mx-auto mt-3 max-w-md text-slate-600">
-          Создайте группу, разошлите персональные ссылки — и каждый узнает, кому
-          дарит подарок, а кто дарит ему, останется тайной.
-        </p>
+    <main className="home-page">
+      <div className="home-grid">
+        <section className="hero-panel">
+          <BrandLockup />
+          <div className="hero-copy">
+            <Eyebrow>Новогодняя жеребьевка</Eyebrow>
+            <h1 className="hero-title">Чей-то подарок станет <em>вашей тайной.</em></h1>
+            <p className="hero-lede">
+              Соберите друзей, коллег или семью. Мы распределим пары так, чтобы
+              сюрприз остался сюрпризом до самого праздника.
+            </p>
+          </div>
+          <div className="hero-footer">
+            <ol className="hero-steps" aria-label="Как это работает">
+              <li><span>1</span>Создайте группу</li>
+              <li><span>2</span>Разошлите личные ссылки</li>
+              <li><span>3</span>Проведите жеребьевку</li>
+            </ol>
+            <div className="hero-illustration">
+              <Image
+                src="/santa-tree.webp"
+                alt="Санта с подарком рядом с новогодней елкой"
+                width={800}
+                height={875}
+                priority
+                sizes="(max-width: 600px) 46vw, (max-width: 919px) 38vw, 330px"
+              />
+            </div>
+          </div>
+        </section>
+
+        <section className="create-panel" aria-labelledby="create-title">
+          <div className="create-panel-header">
+            <div>
+              <h2 id="create-title" className="create-panel-title">Новая жеребьевка</h2>
+              <p className="create-panel-subtitle">Пара деталей — и можно приглашать участников.</p>
+            </div>
+          </div>
+
+          <form onSubmit={onSubmit} className="create-form">
+            <div>
+              <label className="field-label" htmlFor="group-name">Название группы</label>
+              <input id="group-name" className="input-control" value={name} onChange={(e) => setName(e.target.value)} placeholder="Например: Рождество у бабушки" required />
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="field-label" htmlFor="organizer-name">Ваше имя</label>
+                <input id="organizer-name" className="input-control" value={organizerName} onChange={(e) => setOrganizerName(e.target.value)} placeholder="Аня" required />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="organizer-email">Ваш email</label>
+                <input id="organizer-email" className="input-control" type="email" value={organizerEmail} onChange={(e) => setOrganizerEmail(e.target.value)} placeholder="anya@example.com" />
+              </div>
+            </div>
+            <div className="form-rule" />
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div>
+                <label className="field-label" htmlFor="budget">Бюджет <span className="field-hint">необязательно</span></label>
+                <input id="budget" className="input-control" value={budget} onChange={(e) => setBudget(e.target.value)} placeholder="до 2 000 ₽" />
+              </div>
+              <div>
+                <label className="field-label" htmlFor="deadline">Дата обмена <span className="field-hint">необязательно</span></label>
+                <input id="deadline" className="input-control" value={deadline} onChange={(e) => setDeadline(e.target.value)} placeholder="28 декабря" />
+              </div>
+            </div>
+            {error && <p className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">{error}</p>}
+            <button type="submit" disabled={loading} className="primary-button mt-1 w-full !min-h-[50px]">
+              {loading ? "Создаем группу…" : "Создать группу"}
+            </button>
+            <div className="privacy-line">
+              <SecretSeal />
+              <span>Пары увидят только участники по личным ссылкам</span>
+            </div>
+          </form>
+        </section>
       </div>
-
-      <form
-        onSubmit={onSubmit}
-        className="w-full space-y-4 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8"
-      >
-        <div>
-          <label className="mb-1 block text-sm font-medium text-slate-700">
-            Название группы
-          </label>
-          <input
-            className={inputCls}
-            value={name}
-            onChange={(e) => setName(e.target.value)}
-            placeholder="Например: Наши новогодние посиделки"
-            required
-          />
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
-              Ваше имя
-            </label>
-            <input
-              className={inputCls}
-              value={organizerName}
-              onChange={(e) => setOrganizerName(e.target.value)}
-              placeholder="Аня"
-              required
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
-              Ваш email
-            </label>
-            <input
-              className={inputCls}
-              type="email"
-              value={organizerEmail}
-              onChange={(e) => setOrganizerEmail(e.target.value)}
-              placeholder="anya@example.com"
-            />
-          </div>
-        </div>
-
-        <div className="grid gap-4 sm:grid-cols-2">
-          <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
-              Бюджет подарка <span className="text-slate-400">(необязательно)</span>
-            </label>
-            <input
-              className={inputCls}
-              value={budget}
-              onChange={(e) => setBudget(e.target.value)}
-              placeholder="до 2000 ₽"
-            />
-          </div>
-          <div>
-            <label className="mb-1 block text-sm font-medium text-slate-700">
-              Дата обмена <span className="text-slate-400">(необязательно)</span>
-            </label>
-            <input
-              className={inputCls}
-              value={deadline}
-              onChange={(e) => setDeadline(e.target.value)}
-              placeholder="28 декабря"
-            />
-          </div>
-        </div>
-
-        {error && (
-          <p className="rounded-lg bg-red-50 px-4 py-2 text-sm text-red-700">
-            {error}
-          </p>
-        )}
-
-        <button
-          type="submit"
-          disabled={loading}
-          className="w-full rounded-lg bg-red-600 px-4 py-3 font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-        >
-          {loading ? "Создаём…" : "Создать группу"}
-        </button>
-
-        <p className="text-center text-xs text-slate-500">
-          Вы автоматически станете участником группы и сможете добавить остальных.
-        </p>
-      </form>
     </main>
   );
 }

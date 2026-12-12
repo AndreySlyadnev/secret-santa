@@ -17,7 +17,7 @@ model Group {
   organizerToken String       @unique
   budget         String?
   deadline       String?
-  // collecting — участники подтверждаются; drawn — жеребьёвка проведена
+  // collecting — участники подтверждаются; drawn — жеребьевка проведена
   status         String       @default("collecting")
   createdAt      DateTime     @default(now())
   members        Member[]

@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { BrandLockup, SecretSeal } from "@/components/HolidayMarks";
 
 type Member = {
   id: string;
@@ -132,7 +133,7 @@ export default function AdminPanel({
       flash(j.error || "Не удалось удалить участника");
       return;
     }
-    flash("Участник удалён");
+    flash("Участник удален");
     load();
   }
 
@@ -147,10 +148,10 @@ export default function AdminPanel({
     const j = await res.json();
     setBusy("");
     if (!res.ok || !j.ok) {
-      flash(j.error || "Не удалось провести жеребьёвку");
+      flash(j.error || "Не удалось провести жеребьевку");
       return;
     }
-    flash(drawn ? "Повторная жеребьёвка проведена" : "Жеребьёвка проведена!");
+    flash(drawn ? "Повторная жеребьевка проведена" : "Жеребьевка проведена!");
     load();
   }
 
@@ -199,12 +200,9 @@ export default function AdminPanel({
     await copyOrFallback(url, "Ссылка группы скопирована");
   }
 
-  const inputCls =
-    "w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-slate-900 placeholder-slate-400 outline-none transition focus:border-red-500 focus:ring-2 focus:ring-red-200";
-  const btn =
-    "rounded-lg px-4 py-2 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60";
-  const btnPrimary = `${btn} bg-red-600 text-white hover:bg-red-700`;
-  const btnGhost = `${btn} border border-slate-300 bg-white text-slate-700 hover:bg-slate-50`;
+  const inputCls = "input-control";
+  const btnPrimary = "primary-button";
+  const btnGhost = "secondary-button";
 
   if (loading) {
     return <Centered>Загружаем…</Centered>;
@@ -224,59 +222,63 @@ export default function AdminPanel({
   const canDraw = d.members.length >= 3;
 
   return (
-    <main className="mx-auto max-w-3xl px-4 py-6 sm:py-10">
-      <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-2xl font-extrabold text-slate-900 sm:text-3xl">{d.name}</h1>
-          <p className="mt-1 text-sm text-slate-500">
-            {d.budget && <>Бюджет: {d.budget} · </>}
-            {d.deadline && <>Обмен: {d.deadline} · </>}
-            Участников: {d.members.length} ({confirmedCount} подтвердили)
-          </p>
+    <>
+      <header className="app-masthead">
+        <div className="app-masthead-inner">
+          <BrandLockup compact />
+          <span className="app-masthead-note">Кабинет организатора</span>
         </div>
-        <span
-          className={`rounded-full px-3 py-1 text-sm font-semibold ${
-            d.status === "drawn"
-              ? "bg-green-100 text-green-800"
-              : "bg-amber-100 text-amber-800"
-          }`}
-        >
-          {d.status === "drawn" ? `Жеребьёвка проведена · раунд ${d.round}` : "Сбор участников"}
+      </header>
+
+      <main className="app-shell">
+      <header className="page-heading-card flex flex-wrap items-start justify-between gap-4">
+        <div className="relative z-10">
+          <p className="mb-1 text-xs font-extrabold uppercase tracking-[0.14em] text-red-600">Ваша группа</p>
+          <h1 className="display-face text-3xl text-slate-900 sm:text-4xl">{d.name}</h1>
+          <div className="mt-4 flex flex-wrap gap-2">
+            {d.budget && <span className="meta-pill">Бюджет: {d.budget}</span>}
+            {d.deadline && <span className="meta-pill">Обмен: {d.deadline}</span>}
+            <span className="meta-pill">{d.members.length} участников · {confirmedCount} подтвердили</span>
+          </div>
+        </div>
+        <span className={`relative z-10 status-pill ${d.status === "drawn" ? "status-pill-green" : "status-pill-gold"}`}>
+          {d.status === "drawn" ? `Жеребьевка проведена · раунд ${d.round}` : "Сбор участников"}
         </span>
       </header>
 
       {notice && (
-        <div className="mb-4 rounded-lg border border-green-200 bg-green-50 px-4 py-2 text-sm text-green-700">
-          {notice}
-        </div>
+        <div className="notice-card">{notice}</div>
       )}
 
-      <div className="mb-6 rounded-2xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
-        <p className="font-semibold">Сохраните эту страницу в закладки</p>
-        <p className="mt-1">
-          Ссылка в адресной строке — ваш доступ организатора. Без неё управлять группой будет нельзя.
-        </p>
-        <div className="mt-3 flex flex-wrap gap-2">
-          <button onClick={copyAdminLink} className={btnGhost}>Копировать ссылку организатора</button>
-          <button onClick={copyGroupLink} className={btnGhost}>Ссылка группы</button>
+      <div className="organizer-key-card">
+        <SecretSeal />
+        <div>
+          <p className="font-semibold">Сохраните эту страницу в закладки</p>
+          <p className="mt-1 text-sm leading-5">
+            Адрес этой страницы — ваш ключ организатора. Без него управлять группой не получится.
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <button onClick={copyAdminLink} className={btnGhost}>Скопировать ключ-ссылку</button>
+            <button onClick={copyGroupLink} className={btnGhost}>Ссылка группы</button>
+          </div>
         </div>
       </div>
 
       {/* Действия */}
-      <div className="mb-6 flex flex-wrap gap-2">
+      <div className="mb-4 flex flex-wrap gap-2">
         <button
           onClick={() =>
             confirmAction(
               d.status === "drawn"
-                ? "Провести повторную жеребьёвку? Текущие пары будут заменены."
-                : "Провести жеребьёвку?",
+                ? "Провести повторную жеребьевку? Текущие пары будут заменены."
+                : "Провести жеребьевку?",
               doDraw,
             )
           }
           disabled={!canDraw || busy === "draw"}
           className={btnPrimary}
         >
-          {d.status === "drawn" ? "Повторить жеребьёвку" : "Провести жеребьёвку"}
+          {d.status === "drawn" ? "Повторить жеребьевку" : "Провести жеребьевку"}
         </button>
         {unconfirmedWithEmail > 0 && (
           <button onClick={sendInvites} disabled={busy === "invite"} className={btnGhost}>
@@ -286,54 +288,56 @@ export default function AdminPanel({
       </div>
       {!canDraw && (
         <p className="mb-6 text-sm text-slate-500">
-          Для жеребьёвки нужно минимум 3 участника — сейчас {d.members.length}.
+          Для жеребьевки нужно минимум 3 участника — сейчас {d.members.length}.
         </p>
       )}
 
       {/* Участники */}
       <section className="mb-8">
-        <h2 className="mb-3 text-lg font-bold text-green-800">Участники</h2>
-        <ul className="space-y-2">
+        <div className="mb-3 flex items-end justify-between gap-4">
+          <h2 className="section-title !mb-0">Участники</h2>
+          <span className="text-sm text-slate-500">{confirmedCount} из {d.members.length} подтвердили</span>
+        </div>
+        <ul className="member-list">
           {d.members.map((m) => (
             <li
               key={m.id}
-              className="flex flex-wrap items-center gap-3 rounded-xl border border-slate-200 bg-white px-4 py-3"
+              className="member-card"
             >
+              <span className="member-avatar" aria-hidden="true">{m.name.trim().charAt(0).toUpperCase()}</span>
               <div className="min-w-0 flex-1">
-                <p className="truncate font-medium text-slate-900">
+                <p className="truncate font-semibold text-slate-900">
                   {m.name}
                 </p>
-                <p className="truncate text-sm text-slate-500">
+                <p className="mt-0.5 truncate text-sm text-slate-500">
                   {m.email || "без email"}
-                  {m.confirmed ? " · подтвердил(а)" : " · приглашён(а)"}
-                  {m.hasWishlist && " · пожелания"}
+                  {m.confirmed ? " · участие подтверждено" : " · ожидаем ответ"}
+                  {m.hasWishlist && " · есть пожелания"}
                 </p>
               </div>
-              <button onClick={() => copyMemberLink(m.token)} className={btnGhost}>
-                Ссылка
-              </button>
-              <button
-                onClick={() => confirmAction(`Удалить участника «${m.name}»?`, () => doRemove(m.id))}
-                disabled={busy === m.id}
-                className={`${btnGhost} text-red-600 hover:bg-red-50`}
-              >
-                Удалить
-              </button>
+              <div className="member-actions">
+                <button onClick={() => copyMemberLink(m.token)} className={btnGhost}>Скопировать ссылку</button>
+                <button
+                  onClick={() => confirmAction(`Удалить участника «${m.name}»?`, () => doRemove(m.id))}
+                  disabled={busy === m.id}
+                  className="danger-button"
+                >Удалить</button>
+              </div>
             </li>
           ))}
         </ul>
       </section>
 
       {/* Добавить участника */}
-      <section className="rounded-2xl border border-slate-200 bg-white p-5">
-        <h2 className="mb-3 text-lg font-bold text-green-800">Добавить участника</h2>
+      <section className="paper-card add-member-card p-5 sm:p-6">
+        <h2 className="section-title">Добавить участника</h2>
         <form onSubmit={addMember} className="flex flex-wrap items-end gap-3">
           <div className="min-w-[180px] flex-1">
-            <label className="mb-1 block text-sm text-slate-600">Имя</label>
+            <label className="field-label">Имя</label>
             <input className={inputCls} value={newName} onChange={(e) => setNewName(e.target.value)} placeholder="Имя" required />
           </div>
           <div className="min-w-[180px] flex-1">
-            <label className="mb-1 block text-sm text-slate-600">Email (для приглашения)</label>
+            <label className="field-label">Email <span className="field-hint">для приглашения</span></label>
             <input className={inputCls} type="email" value={newEmail} onChange={(e) => setNewEmail(e.target.value)} placeholder="name@example.com" />
           </div>
           <button type="submit" disabled={busy === "add"} className={btnPrimary}>
@@ -341,17 +345,17 @@ export default function AdminPanel({
           </button>
         </form>
         <p className="mt-3 text-xs text-slate-500">
-          После добавления у участника появится личная ссылка — отправьте её письмом или скопируйте сами.
+          После добавления у участника появится личная ссылка — отправьте ее письмом или скопируйте сами.
         </p>
       </section>
 
-      <p className="mt-8 text-center text-xs text-slate-400">
-        Результаты жеребьёвки видны только участникам по их личным ссылкам. Вы, как организатор, не видите, кто кому дарит.
+      <p className="mx-auto mt-8 max-w-xl text-center text-xs leading-5 text-slate-500">
+        Результаты жеребьевки видны только участникам по их личным ссылкам. Вы, как организатор, не видите, кто кому дарит.
       </p>
 
       {pending && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-sm rounded-2xl bg-white p-6 shadow-xl">
+        <div className="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4">
+          <div className="paper-card w-full max-w-sm p-6">
             <p className="text-slate-800">{pending.title}</p>
             <div className="mt-5 flex justify-end gap-2">
               <button onClick={() => setPending(null)} className={btnGhost}>
@@ -371,7 +375,8 @@ export default function AdminPanel({
           </div>
         </div>
       )}
-    </main>
+      </main>
+    </>
   );
 }
 

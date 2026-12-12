@@ -1,5 +1,5 @@
 /**
- * Склонение русских имён.
+ * Склонение русских имен.
  */
 
 function declineDative(w: string): string {

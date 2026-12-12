@@ -1,4 +1,4 @@
-// Создаёт демо-группу через Prisma Client (query-engine грузится как нативный
+// Создает демо-группу через Prisma Client (query-engine грузится как нативный
 // модуль, без spawn), чтобы проверить рантайм и получить готовые ссылки.
 import { PrismaClient } from "@prisma/client";
 import { randomBytes, randomInt } from "node:crypto";
@@ -39,9 +39,9 @@ function derangement(n, rng = Math.random) {
 
 const PEOPLE = [
   { name: "Аня", wishlist: "Наушники или настольная лампа" },
-  { name: "Боря", wishlist: "Кофе в зёрнах, тёмная обжарка" },
+  { name: "Боря", wishlist: "Кофе в зернах, темная обжарка" },
   { name: "Витя", wishlist: "Книга по истории или настольная игра" },
-  { name: "Галя", wishlist: "Тёплый плед или ароматическая свеча" },
+  { name: "Галя", wishlist: "Теплый плед или ароматическая свеча" },
   { name: "Даша", wishlist: "Набор для чая или блокнот" },
 ];
 

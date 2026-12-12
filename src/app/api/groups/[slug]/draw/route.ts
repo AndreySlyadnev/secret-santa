@@ -35,7 +35,7 @@ export async function POST(
   });
 
   if (members.length < 3) {
-    return jsonErr("Для жеребьёвки нужно минимум 3 участника", 400);
+    return jsonErr("Для жеребьевки нужно минимум 3 участника", 400);
   }
 
   const last = await prisma.assignment.findFirst({

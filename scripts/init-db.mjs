@@ -1,6 +1,6 @@
-// Создаёт локальную SQLite-базу с Prisma-совместимой схемой.
+// Создает локальную SQLite-базу с Prisma-совместимой схемой.
 // Используется в песочнице, где Prisma CLI не может запустить бинарник
-// schema-engine (spawn через pipe запрещён). DDL соответствует prisma/schema.prisma.
+// schema-engine (spawn через pipe запрещен). DDL соответствует prisma/schema.prisma.
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";

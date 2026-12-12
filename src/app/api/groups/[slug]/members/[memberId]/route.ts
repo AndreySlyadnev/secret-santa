@@ -23,7 +23,7 @@ export async function DELETE(
 
   await prisma.member.delete({ where: { id: member.id } });
 
-  // Состав изменился — сбрасываем жеребьёвку.
+  // Состав изменился — сбрасываем жеребьевку.
   await prisma.assignment.deleteMany({ where: { groupId: group.id } });
   await prisma.group.update({ where: { id: group.id }, data: { status: "collecting" } });
 

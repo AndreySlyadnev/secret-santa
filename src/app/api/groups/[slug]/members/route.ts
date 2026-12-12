@@ -42,7 +42,7 @@ export async function POST(
     created.push({ id: member.id, name: member.name, email: member.email, token: member.token });
   }
 
-  // Если жеребьёвка уже была — новый состав участников делает её недействительной.
+  // Если жеребьевка уже была — новый состав участников делает ее недействительной.
   if (group.status === "drawn") {
     await prisma.assignment.deleteMany({ where: { groupId: group.id } });
     await prisma.group.update({ where: { id: group.id }, data: { status: "collecting" } });
