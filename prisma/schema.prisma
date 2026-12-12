@@ -1,0 +1,56 @@
+// Prisma schema. Продакшен: PostgreSQL (Vercel + Neon).
+// Миграция — в prisma/migrations/.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Group {
+  id             String       @id @default(cuid())
+  name           String
+  slug           String       @unique
+  organizerToken String       @unique
+  budget         String?
+  deadline       String?
+  // collecting — участники подтверждаются; drawn — жеребьёвка проведена
+  status         String       @default("collecting")
+  createdAt      DateTime     @default(now())
+  members        Member[]
+  assignments    Assignment[]
+}
+
+model Member {
+  id                    String       @id @default(cuid())
+  groupId               String
+  group                 Group        @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  name                  String
+  email                 String?
+  token                 String       @unique
+  confirmedAt           DateTime?
+  wishlist              String?
+  createdAt             DateTime     @default(now())
+  assignmentsGiven      Assignment[] @relation("giver")
+  assignmentsReceived   Assignment[] @relation("receiver")
+
+  @@index([groupId])
+}
+
+model Assignment {
+  id         String   @id @default(cuid())
+  groupId    String
+  group      Group    @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  round      Int
+  giverId    String
+  giver      Member   @relation("giver", fields: [giverId], references: [id], onDelete: Cascade)
+  receiverId String
+  receiver   Member   @relation("receiver", fields: [receiverId], references: [id], onDelete: Cascade)
+  createdAt  DateTime @default(now())
+
+  @@unique([groupId, round, giverId])
+  @@index([groupId, round])
+}

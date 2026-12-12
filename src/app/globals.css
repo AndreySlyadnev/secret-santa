@@ -1,0 +1,78 @@
+@import "tailwindcss";
+
+@theme {
+  /* ── Тёплая новогодняя палитра (референс: secret-santa.ru) ── */
+
+  /* Нейтральные тёплые (вместо холодного slate) */
+  --color-slate-50: #faf5ec;
+  --color-slate-100: #f4ecdd;
+  --color-slate-200: #e8dcc7;
+  --color-slate-300: #d7c8ad;
+  --color-slate-400: #b8a78c;
+  --color-slate-500: #8d7c66;
+  --color-slate-600: #6f604c;
+  --color-slate-700: #4c4031;
+  --color-slate-800: #342b20;
+  --color-slate-900: #251d14;
+
+  /* Праздничный красный */
+  --color-red-50: #f9e6e3;
+  --color-red-100: #f3d0cb;
+  --color-red-200: #e7b6ae;
+  --color-red-300: #d98f83;
+  --color-red-400: #c96456;
+  --color-red-500: #b94135;
+  --color-red-600: #a82f24;
+  --color-red-700: #8c251c;
+
+  /* Зелёный (новогодняя ель) */
+  --color-green-50: #e7f5ec;
+  --color-green-100: #cdeedd;
+  --color-green-200: #a4dbbf;
+  --color-green-600: #16803c;
+  --color-green-700: #11652f;
+  --color-green-800: #0c4d24;
+
+  /* Янтарный (золото / мёд) */
+  --color-amber-50: #fdf3dd;
+  --color-amber-100: #f9e4b8;
+  --color-amber-200: #f2d08a;
+  --color-amber-700: #b07a1e;
+  --color-amber-800: #8a5f14;
+}
+
+:root {
+  color-scheme: light;
+}
+
+body {
+  color: #251d14;
+  background-color: #faf5ec;
+  background-image:
+    radial-gradient(ellipse 70% 45% at 50% -5%, rgba(184, 65, 53, 0.05), transparent),
+    radial-gradient(ellipse 55% 40% at 100% 100%, rgba(27, 67, 50, 0.05), transparent);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Праздничный фон карточки «Ты даришь подарок»: полупрозрачные снежинки */
+.festive-card-bg {
+  background-color: #eaf6ee;
+  background-image:
+    url("/snowflake.svg"),
+    linear-gradient(to bottom right, #e3f2e8, #eff9f3);
+  background-size: 96px 96px, auto;
+  background-repeat: repeat, no-repeat;
+}
+
+/* Гирлянда по верхнему и нижнему краю карточки */
+.garland-strip {
+  height: 64px;
+  background-image: url("/garland.png");
+  background-repeat: repeat-x;
+  background-size: auto 100%;
+  background-position: center;
+}
+.garland-strip-flip {
+  transform: scaleY(-1);
+}
